@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Redundancy Removal System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f5f9;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: 60px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .success { color: green; }
+        .error { color: red; }
+
+        .warning {
+            background: #fff3cd;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        a { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Data Redundancy Removal System</h2>
+    <p>Register New User</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/add" method="POST">
+
+        <input type="text" name="name"
+               placeholder="Enter Name" required>
+
+        <input type="email" name="email"
+               placeholder="Enter Email" required>
+
+        <input type="text" name="phone"
+               placeholder="Enter 10-digit Phone Number" required>
+
+        <button type="submit">Register User</button>
+
+    </form>
+
+    {% if pending_user %}
+
+        <div class="warning">
+            <h3>Possible Duplicate Found!</h3>
+
+            <p>A user with the same name already exists.</p>
+            <p>Email and phone numbers are different.</p>
+
+            <p>Is this a different person?</p>
+
+            <form action="/confirm" method="POST">
+
+                <input type="hidden" name="name"
+                       value="{{ pending_user.name }}">
+
+                <input type="hidden" name="email"
+                       value="{{ pending_user.email }}">
+
+                <input type="hidden" name="phone"
+                       value="{{ pending_user.phone }}">
+
+                <button type="submit">
+                    Yes, Confirm and Save
+                </button>
+
+            </form>
+        </div>
+
+    {% endif %}
+
+    <a href="/users">View Registered Users</a>
+
+</div>
+
+</body>
+</html>
