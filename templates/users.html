@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f5f9;
+            text-align: center;
+        }
+        h1 { color: #1e3a8a; }
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+        }
+        th {
+            background-color: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Data Redundancy Removal System</h1>
+    <h2>Registered Users Dashboard</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user['id'] }}</td>
+            <td>{{ user['name'] }}</td>
+            <td>{{ user['email'] }}</td>
+            <td>{{ user['phone'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No users registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/">Back to Registration</a>
+</body>
+</html>
